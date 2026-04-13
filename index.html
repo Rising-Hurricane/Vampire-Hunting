@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Hunt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="instructions">
+        <div class="content">
+            <h1 style="color: red; text-shadow: 2px 2px 0 #000;">CRYSTAL HUNT</h1>
+            <p>Click to start</p>
+            <p>WASD to move | Mouse to look | CLICK to shoot | SPACE to jump</p>
+            <p>Find the crystals. Avoid the vampires.</p>
+        </div>
+    </div>
+    <div id="crosshair">+</div>
+    <div id="ui">
+        Crystals: <span id="crystal-count">0</span>/10 <br>
+        Health: <span id="health">100</span>
+    </div>
+
+    <!-- Import maps polyfill -->
+    <!-- Remove polyfill, use direct import map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
