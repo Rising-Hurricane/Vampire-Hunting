@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Vampire Hunter</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: sans-serif; background-color: #000; }
+        #blocker { position: absolute; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+        #instructions { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; cursor: pointer; }
+        #ui { position: absolute; top: 10px; left: 10px; color: white; font-size: 20px; text-shadow: 1px 1px 2px black; pointer-events: none; display: none; }
+        #crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 24px; pointer-events: none; display: none; }
+        #gameover { position: absolute; width: 100%; height: 100%; background-color: rgba(100,0,0,0.8); display: none; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; z-index: 10; }
+        #win { position: absolute; width: 100%; height: 100%; background-color: rgba(0,100,0,0.8); display: none; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; z-index: 10; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        Crystals: <span id="crystalCount">0</span>/10 <br>
+        Health: <span id="health">100</span>
+    </div>
+    <div id="crosshair">+</div>
+
+    <div id="blocker">
+        <div id="instructions">
+            <span style="font-size:36px">Click to Play</span><br /><br />
+            Move: W, A, S, D<br/>
+            Look: Mouse<br/>
+            Shoot: Left Click<br/>
+            <br/>
+            Collect 10 crystals. Survive the vampires.
+        </div>
+    </div>
+
+    <div id="gameover">
+        <span style="font-size:48px">GAME OVER</span><br /><br />
+        The vampires got you.<br /><br />
+        <button onclick="location.reload()" style="font-size:24px; padding:10px;">Try Again</button>
+    </div>
+
+    <div id="win">
+        <span style="font-size:48px">YOU WIN!</span><br /><br />
+        You collected all the crystals and survived!<br /><br />
+        <button onclick="location.reload()" style="font-size:24px; padding:10px;">Play Again</button>
+    </div>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
